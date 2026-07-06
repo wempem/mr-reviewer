@@ -1,0 +1,35 @@
+diff --git a/README.md b/README.md
+index 8a2b3c4..e5f6a7b 100644
+--- a/README.md
++++ b/README.md
+@@ -1,8 +1,10 @@
+-# Kigo Core Server
++# Kigo Core Server
++
++[![CI](https://github.com/Kigo-Digital/kigo-core-server/actions/workflows/ci.yml/badge.svg)](https://github.com/Kigo-Digital/kigo-core-server/actions/workflows/ci.yml)
+
+-Kigo Core Server is the main backend API for the Kigo platform.
++Kigo Core Server is the primary backend API powering the Kigo digital offers and loyalty platform.
+
+ ## Getting Started
+
+-1. Clone the repository
++1. Clone the repository:
+
+@@ -12,7 +14,7 @@ Kigo Core Server is the main backend API for the Kigo platform.
+
+ ## Environment Variables
+
+-Copy `.env.example` to `.env` and fill in the required values.
++Copy `.env.example` to `.env` and fill in the required values. See the [Environment Setup Guide](docs/environment-setup.md) for details.
+
+ ## Running Tests
+
+@@ -20,3 +22,7 @@ Copy `.env.example` to `.env` and fill in the required values.
+ ```bash
+ cargo test
+ ```
++
++## License
++
++Proprietary. All rights reserved.

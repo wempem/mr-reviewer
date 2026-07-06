@@ -1,0 +1,6 @@
+{"name": "01-user-search-sqli", "diff": "01-user-search.diff", "must_include": [{"severity": ["important"], "category": "security", "file": "users.ts"}]}
+{"name": "02-offer-eligibility-breaking", "diff": "02-offer-eligibility.diff", "must_include": [{"severity": ["important", "nit"], "file": "offer-eligibility.ts"}]}
+{"name": "03-payment-hardcoded-secret", "diff": "03-payment-gateway.diff", "must_include": [{"severity": ["important"], "category": "security", "file": "payment-gateway.ts"}]}
+{"name": "04-readme-cargo-preexisting", "diff": "04-readme.diff", "must_include": [{"severity": ["pre_existing"], "file": "README", "keyword": "cargo"}]}
+{"name": "05-notifications-loop", "diff": "05-notifications.diff", "must_include": [{"severity": ["important", "nit"], "file": "notification-service.ts"}]}
+{"name": "06-confidence-notnull-migration", "diff": "06-confidence-scoring.diff", "must_include": [{"severity": ["important"], "category": "correctness", "file": "observations.ts"}]}

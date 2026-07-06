@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "_example_disabled": {
+      "command": "uvx",
+      "args": ["awslabs.aws-documentation-mcp-server@latest"],
+      "env": {},
+      "enabled": false
+    }
+  }
+}

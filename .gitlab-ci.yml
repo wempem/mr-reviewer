@@ -1,0 +1,60 @@
+# Automated tech-lead review of merge requests, powered by the augeo agent.
+#
+# This pipeline fires on MR creation AND on every push to the MR's source branch
+# (both are `merge_request_event` pipelines in GitLab). The agent posts a review
+# note back to the MR:
+#   - the FIRST review covers the whole MR diff (base..HEAD);
+#   - each SUBSEQUENT commit is re-reviewed incrementally (last-reviewed..HEAD),
+#     i.e. just what that commit changed.
+# The "last reviewed" commit is remembered inside the posted note, so no external
+# state is needed.
+#
+# Required CI/CD variables (Settings -> CI/CD -> Variables, set masked):
+#   XAI_API_KEY    model provider key. To use another provider, also set
+#                  AGENT_PROVIDER=anthropic|openai|bedrock and its key
+#                  (ANTHROPIC_API_KEY / OPENAI_API_KEY).
+#   GITLAB_TOKEN   a Project/Group access token or PAT with `api` scope, so the
+#                  job can post MR notes. (CI_JOB_TOKEN cannot create notes.)
+
+stages:
+  - review
+
+code-review:
+  stage: review
+  image: python:3.12-slim
+  # A full clone is required so we can diff HEAD against the MR base / previous
+  # commit; the default shallow fetch may lack those objects.
+  variables:
+    GIT_DEPTH: 0
+    # Reviewer persona: tech-lead (default) | security | ethos. Run several
+    # personas by adding more jobs, each overriding this variable.
+    AGENT_REVIEW_PERSONA: tech-lead
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+  before_script:
+    - pip install --no-cache-dir uv
+    # --- Dogfooding this repo (augeo reviews its own MRs) ---
+    - uv sync --frozen
+  script:
+    - uv run agent-demo review-mr
+  # A `request_changes` verdict exits non-zero. allow_failure keeps that from
+  # hard-blocking the pipeline (shows an orange warning instead). Remove this
+  # line if you want a bad review to block the merge.
+  allow_failure: true
+
+# --- Using augeo as a reviewer in ANOTHER project -------------------------
+# Drop a job like this into the target repo's .gitlab-ci.yml instead of the one
+# above (it installs augeo from its repo rather than the local source):
+#
+# code-review:
+#   stage: review
+#   image: python:3.12-slim
+#   variables:
+#     GIT_DEPTH: 0
+#   rules:
+#     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+#   before_script:
+#     - pip install --no-cache-dir "git+https://gitlab.com/<org>/augeo.git"
+#   script:
+#     - agent-demo review-mr
+#   allow_failure: true

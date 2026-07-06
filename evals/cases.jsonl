@@ -1,0 +1,3 @@
+{"name": "word-count-tool", "prompt": "How many words are in the sentence: 'the quick brown fox jumps'? Use your tools.", "mode": "agentic", "expect_contains": ["5"]}
+{"name": "calculator-tool", "prompt": "What is 42 * (3 + 1) / 2? Use your tools.", "mode": "agentic", "expect_contains": ["84"]}
+{"name": "structured-capital", "prompt": "What is the capital of France?", "mode": "structured", "expect_contains": ["Paris"]}

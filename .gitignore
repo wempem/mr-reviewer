@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtual envs / tooling
+.venv/
+.uv/
+.ruff_cache/
+.pytest_cache/
+
+# Secrets & local config
+.env
+
+# Logs
+*.log
+
+# Archives
+*.zip

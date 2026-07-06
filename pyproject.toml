@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-demo"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "strands-agents>=0.1.0",
+    "strands-agents[openai]>=0.1.0",   # xAI (Grok) uses the OpenAI-compatible client
+    "strands-agents-tools>=0.1.0",
+    "pydantic-settings>=2.0",
+    "mcp>=1.0",
+]
+
+[project.optional-dependencies]
+anthropic = ["strands-agents[anthropic]"]
+otel = ["strands-agents[otel]"]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23", "ruff>=0.5"]
+
+[project.scripts]
+agent-demo = "agent_demo.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
